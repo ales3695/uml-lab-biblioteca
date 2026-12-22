@@ -4,7 +4,7 @@
 
 **Autore:** `{{DA COMPILARE: Alessandro Riillo}}`
 **Classe:** `{{DA COMPILARE: 4e}}`
-**Stato avanzamento:** Lezione 2 — Diagramma dei casi d'uso
+**Stato avanzamento:** Lezione 3 — Diagramma delle classi
 
 ---
 
@@ -71,7 +71,71 @@ flowchart LR
 ---
 
 ## 4. Diagramma delle Classi
-*(Da completare nella Lezione 3 con Mermaid)*
+```mermaid
+
+classDiagram
+    direction LR
+
+    class UtenteBiblioteca {
+        -idUtente : String
+        -nome : String
+        -cognome : String
+        -email : String
+        +getNominativo() String
+    }
+
+    class Studente {
+        -matricola : String
+        -classe : String
+        +getMaxPrestiti() int
+    }
+
+    class Docente {
+        -dipartimento : String
+        +getMaxPrestiti() int
+    }
+
+    class Libro {
+        -isbn : String
+        -titolo : String
+        -autore : String
+        -annoPubblicazione : int
+        +getScheda() String
+    }
+
+    class CopiaLibro {
+        -codiceInventario : String
+        -stato : String
+        +isDisponibile() boolean
+        +aggiornaStato(nuovoStato) void
+    }
+
+    class Prestito {
+        -idPrestito : String
+        -dataInizio : Date
+        -dataScadenza : Date
+        -dataRestituzione : Date
+        +isInRitardo() boolean
+        +registraRestituzione(data) void
+    }
+
+    class Bibliotecario {
+        -idOperatore : String
+        -nome : String
+        +registraPrestito(utente, copia) Prestito
+        +registraRestituzione(prestito) void
+    }
+
+    UtenteBiblioteca <|-- Studente : eredita
+    UtenteBiblioteca <|-- Docente : eredita
+
+    Libro "1" *-- "1..*" CopiaLibro : contiene
+
+    UtenteBiblioteca "1" --> "0..*" Prestito : richiede
+    CopiaLibro "1" --> "0..*" Prestito : riguarda
+    Bibliotecario "1" --> "0..*" Prestito : gestisce
+
+```
 
 ---
 
